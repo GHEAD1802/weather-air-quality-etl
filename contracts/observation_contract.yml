@@ -1,0 +1,16 @@
+contract: environment_observation
+version: 1
+owner: independent-portfolio-project
+grain: one row per station_id and observed_at
+fields:
+  station_id: {type: string, required: true}
+  city: {type: string, required: true}
+  observed_at: {type: timestamp, required: true}
+  temperature_c: {type: number, required: true, range: [-60, 60]}
+  humidity_pct: {type: number, required: true, range: [0, 100]}
+  pm25_ug_m3: {type: number, required: true, range: [0, 1000]}
+  aqi: {type: integer, required: true, range: [0, 500]}
+quality_rules:
+  - duplicate station_id + observed_at is rejected
+  - future timestamps are rejected
+  - PM2.5 z-score anomaly is flagged, not silently removed
