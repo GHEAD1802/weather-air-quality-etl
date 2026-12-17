@@ -1,0 +1,41 @@
+{
+  "input_records": 9,
+  "valid_records": 6,
+  "rejected_records": 3,
+  "reject_reasons": {
+    "duplicate_station_timestamp": 1,
+    "out_of_range_humidity_pct": 1,
+    "future_timestamp": 1
+  },
+  "anomalies": [
+    {
+      "aqi": 168,
+      "city": "River City",
+      "humidity_pct": 65,
+      "observed_at": "2026-12-17T11:00:00Z",
+      "pm25_ug_m3": 95,
+      "station_id": "STN-A",
+      "temperature_c": -5.0,
+      "pm25_z_score": 1.73,
+      "is_anomaly": 1
+    }
+  ],
+  "city_air_quality": [
+    {
+      "city": "Lake Town",
+      "observations": 2,
+      "avg_temperature_c": 2.5,
+      "avg_pm25": 19.0,
+      "max_aqi": 66,
+      "anomaly_count": 0
+    },
+    {
+      "city": "River City",
+      "observations": 4,
+      "avg_temperature_c": -6.5,
+      "avg_pm25": 32.75,
+      "max_aqi": 168,
+      "anomaly_count": 1
+    }
+  ]
+}
